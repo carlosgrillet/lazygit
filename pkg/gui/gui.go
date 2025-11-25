@@ -970,6 +970,11 @@ func (gui *Gui) runSubprocess(cmdObj *oscommands.CmdObj) error {
 	subprocess.Stderr = os.Stderr
 	subprocess.Stdin = os.Stdin
 
+	if subprocess.Env == nil {
+		subprocess.Env = os.Environ()
+	}
+	subprocess.Env = append(subprocess.Env, fmt.Sprintf("GPG_TTY=%s", os.Getenv("TTY")))
+
 	fmt.Fprintf(os.Stdout, "\n%s\n\n", style.FgBlue.Sprint("+ "+strings.Join(subprocess.Args, " ")))
 
 	err := subprocess.Run()
